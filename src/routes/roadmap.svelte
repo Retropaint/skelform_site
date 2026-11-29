@@ -31,7 +31,7 @@
 
 <div class="main" use:onload>
 	<a href="#feature-roadmap" id="feature-roadmap"><h2>Feature Roadmap</h2></a>
-	<p href="#feature-roadmap" id="feature-roadmap" style="display: block; text-align: center">
+	<p id="feature-roadmap" style="display: block; text-align: center">
 		Updated from the <a href="https://trello.com/b/KfA5U926/skelform-tracker" target="_blank"
 			>Trello board</a
 		>
@@ -58,7 +58,7 @@
 		{/if}
 	</p>
 
-	<p href="#feature-roadmap" id="feature-roadmap" style="display: block; text-align: center">
+	<p id="feature-roadmap" style="display: block; text-align: center">
 		Check out the <a href="https://trello.com/b/KfA5U926/skelform-tracker" target="_blank"
 			>Trello board</a
 		> for a full list of features, bugs, runtime progress, and more!
@@ -142,5 +142,9 @@
 			color: white;
 			cursor: default;
 		}
+	}
+
+	a {
+		scroll-margin-top: 5rem;
 	}
 </style>
