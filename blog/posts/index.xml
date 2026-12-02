@@ -10,9 +10,16 @@
 		
 		
 		
-			<lastBuildDate>Thu, 16 Jul 2026 05:24:40 +0700</lastBuildDate>
+			<lastBuildDate>Tue, 01 Dec 2026 18:27:20 +0700</lastBuildDate>
 		
 			<atom:link href="https://skelform.org/blog/posts/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Giving Styles a New Style</title>
+				<link>https://skelform.org/blog/posts/giving-styles-a-new-style/</link>
+				<pubDate>Tue, 01 Dec 2026 18:27:20 +0700</pubDate>
+				<guid>https://skelform.org/blog/posts/giving-styles-a-new-style/</guid>
+				<description>&lt;p&gt;The &lt;em&gt;Styles&lt;/em&gt; system, although not internally different, has been given a&#xA;workflow rework in v0.9 of SkelForm! It&amp;rsquo;s finally come to fruition after coming&#xA;up with the idea initially since v0.7.&lt;/p&gt;&#xA;&lt;p&gt;The original system was a blunder of UI/UX, and made &lt;em&gt;Styles&lt;/em&gt; as a feature more&#xA;difficult to grasp than it should have been. This rework hopefully fixes all of&#xA;that, and then some.&lt;/p&gt;&#xA;&lt;h2 id=&#34;where-it-all-began&#34;&gt;Where it All Began&lt;/h2&gt;&#xA;&lt;p&gt;Before &lt;em&gt;Styles&lt;/em&gt; were created in v0.2, SkelForm used to provide a simple modal&#xA;for which of the already-imported textures you would like to pick:&lt;/p&gt;</description>
+			</item>
 			<item>
 				<title>Re-animating the 2D Skeletal Animation Space</title>
 				<link>https://skelform.org/blog/posts/reanimating/</link>

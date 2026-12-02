@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en-us">
+  <head><script src="/blog/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=blog/livereload" data-no-instant defer></script>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    
+    <title>Skeletal Animation For the Little Guys | SkelForm Blog</title>
+    <meta name="viewport" content="width=device-width,minimum-scale=1">
+    <meta name="description" content="Editor VS Library
+When creating games, there are often 2 common paths: use an engine like
+Unity
+ or Unreal
+ with a
+fully-featured editor, or keep it simple with libraries like
+Kraken Engine
+ or
+ebitengine.
+
+If you&rsquo;ve never tried the latter, it may sound insane to attempt to make a game
+without any graphical editor. In reality it&rsquo;s not all that different, as most
+visual work is already done in external programs. You don&rsquo;t
+draw your textures,
+
+create 3D models
+, or
+record audio
+/ music
+ within the
+engine either. Even level design
+ is usually done
+separately.">
+    <meta name="generator" content="Hugo 0.164.0">
+    
+    
+    
+      <meta name="robots" content="noindex, nofollow">
+    
+    
+
+    <link rel="stylesheet" href="/blog/ananke/css/main.css">
+    <script>
+  (function () {
+    "use strict";
+
+    
+    
+    function revealButtons() {
+      var buttons = document.querySelectorAll(".code-block .code-copy[hidden]");
+      for (var i = 0; i < buttons.length; i++) {
+        buttons[i].hidden = false;
+      }
+    }
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", revealButtons);
+    } else {
+      revealButtons();
+    }
+
+    function flash(button) {
+      var label = button.querySelector(".code-copy-label");
+      var previous = label ? label.textContent : null;
+      button.classList.add("is-copied");
+      if (label) label.textContent = "Copied";
+      window.setTimeout(function () {
+        button.classList.remove("is-copied");
+        if (label && previous !== null) label.textContent = previous;
+      }, 2000);
+    }
+
+    function legacyCopy(text) {
+      var area = document.createElement("textarea");
+      area.value = text;
+      area.setAttribute("readonly", "");
+      area.style.position = "absolute";
+      area.style.left = "-9999px";
+      document.body.appendChild(area);
+      area.select();
+      var ok = false;
+      try {
+        ok = document.execCommand("copy");
+      } catch (e) {
+        ok = false;
+      }
+      document.body.removeChild(area);
+      return ok;
+    }
+
+    function copyFrom(button) {
+      var container = button.closest(".code-block");
+      if (!container) return;
+      var pre = container.querySelector("pre");
+      if (!pre) return;
+      var source = pre.querySelector("code") || pre;
+      var text = source.innerText;
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(
+          function () { flash(button); },
+          function () { if (legacyCopy(text)) flash(button); }
+        );
+      } else if (legacyCopy(text)) {
+        flash(button);
+      }
+    }
+
+    document.addEventListener("click", function (event) {
+      var button = event.target.closest(".code-copy");
+      if (button) copyFrom(button);
+    });
+  })();
+</script>
+
+    
+      <link rel="shortcut icon" href="/blog/favicon.ico" type="image/x-icon" />
+
+    
+
+    
+
+    
+      <link rel="canonical" href="http://localhost:1313/blog/posts/for-the-little-guys/">
+    
+
+    
+    
+    <meta property="og:url" content="http://localhost:1313/blog/posts/for-the-little-guys/">
+	<meta property="og:site_name" content="SkelForm Blog">
+	<meta property="og:title" content="Skeletal Animation For the Little Guys">
+	<meta property="og:description" content="Editor VS Library When creating games, there are often 2 common paths: use an engine like Unity or Unreal with a fully-featured editor, or keep it simple with libraries like Kraken Engine or ebitengine. If you’ve never tried the latter, it may sound insane to attempt to make a game without any graphical editor. In reality it’s not all that different, as most visual work is already done in external programs. You don’t draw your textures, create 3D models , or record audio / music within the engine either. Even level design is usually done separately.">
+	<meta property="og:locale" content="en_us">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="posts">
+		<meta property="article:published_time" content="2026-07-27T22:22:29+07:00">
+		<meta property="article:modified_time" content="2026-07-27T22:22:29+07:00">
+
+	<meta itemprop="name" content="Skeletal Animation For the Little Guys">
+	<meta itemprop="description" content="Editor VS Library When creating games, there are often 2 common paths: use an engine like Unity or Unreal with a fully-featured editor, or keep it simple with libraries like Kraken Engine or ebitengine. If you’ve never tried the latter, it may sound insane to attempt to make a game without any graphical editor. In reality it’s not all that different, as most visual work is already done in external programs. You don’t draw your textures, create 3D models , or record audio / music within the engine either. Even level design is usually done separately.">
+	<meta itemprop="datePublished" content="2026-07-27T22:22:29+07:00">
+	<meta itemprop="dateModified" content="2026-07-27T22:22:29+07:00">
+	<meta itemprop="wordCount" content="1042">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="Skeletal Animation For the Little Guys">
+	<meta name="twitter:description" content="Editor VS Library When creating games, there are often 2 common paths: use an engine like Unity or Unreal with a fully-featured editor, or keep it simple with libraries like Kraken Engine or ebitengine. If you’ve never tried the latter, it may sound insane to attempt to make a game without any graphical editor. In reality it’s not all that different, as most visual work is already done in external programs. You don’t draw your textures, create 3D models , or record audio / music within the engine either. Even level design is usually done separately.">
+
+	
+  </head><body class="ma0 avenir bg-near-white development is-page is-page page-for-the-little-guys">
+   
+  
+
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  <header class="cover bg-center" style="background-image: url('http://localhost:1313/blog/little-guys-featured.png');">
+    <div class="bg-black-60">
+      <nav role="navigation">
+    <div class="header">
+        <a
+            href="/blog/"
+            class="f3 fw2 hover-white white-90 dib no-underline header-left"
+        >
+            <img src="/blog/img/logo.png" alt="SkelForm Blog" width="75px" />
+            SkelForm Blog
+        </a>
+        <a href="https://skelform.org" target="_blank">skelform.org</a>
+    </div>
+</nav>
+
+      <div class="tc-l pv6 ph3 ph4-ns">
+        
+          <div class="f2 f1-l fw2 white-90 mb0 lh-title">Skeletal Animation For the Little Guys</div>
+          
+        
+      </div>
+    </div>
+  </header>
+
+
+<main class="pb7" role="main">
+  
+
+  <article class="page-for-the-little-guys flex-l mw7 center ph3 flex-wrap justify-between">
+    <header class="mt4 w-100"><aside class="instapaper_ignoref b helvetica tracked ttu">
+    <a class="link dim" href="http://localhost:1313/blog/posts/">Posts</a>
+  </aside><div id="sharing" class="mt3 ananke-socials"></div>
+<h1 class="f1 athelas mt3 mb1">Skeletal Animation For the Little Guys</h1>
+      
+      
+      
+      <time class="f6 mv4 dib tracked" datetime="2026-07-27T22:22:29+07:00">July 27, 2026</time>
+      
+
+      
+      
+    </header>
+    <div class="nested-copy-line-height lh-copy serif f4 nested-links mid-gray pr4-l w-100-l"><nav id="TableOfContents">
+  <ul>
+    <li><a href="#editor-vs-library">Editor VS Library</a></li>
+    <li><a href="#the-budget-paradox">The Budget Paradox</a></li>
+    <li><a href="#diy-is-always-an-option">DIY is Always an Option</a></li>
+    <li><a href="#a-helping-hand">A Helping Hand</a></li>
+    <li><a href="#why-do-any-of-this">Why Do Any of This?</a></li>
+    <li><a href="#acting-small-thinking-big">Acting Small, Thinking Big</a></li>
+  </ul>
+</nav><h2 id="editor-vs-library">Editor VS Library</h2>
+<p>When creating games, there are often 2 common paths: use an engine like
+<a href="https://unity.com" target="_blank">Unity</a>
+ or <a href="https://unrealengine.com" target="_blank">Unreal</a>
+ with a
+fully-featured editor, or keep it simple with libraries like
+<a href="https://krakenengine.org" target="_blank">Kraken Engine</a>
+ or
+<a href="https://ebitengine.org" target="_blank">ebitengine.</a>
+</p>
+<p>If you&rsquo;ve never tried the latter, it may sound insane to attempt to make a game
+without any graphical editor. In reality it&rsquo;s not all that different, as most
+visual work is already done in external programs. You don&rsquo;t
+<a href="https://krita.org" target="_blank">draw your textures,</a>
+
+<a href="https://blender.org" target="_blank">create 3D models</a>
+, or
+<a href="https://audacityteam.org" target="_blank">record audio</a>
+/ <a href="https://beepbox.co" target="_blank">music</a>
+ within the
+engine either. Even <a href="https://mapeditor.org" target="_blank">level design</a>
+ is usually done
+separately.</p>
+
+
+
+<div style="display: flex; justify-content: center; margin-bottom: 0.75rem; flex-wrap: wrap">
+
+<img src="/blog/unity.png"
+  alt="test"
+  width="350px"
+>
+
+
+<img src="/blog/librarydev.png"
+  alt="test"
+  width="350px"
+>
+
+</div>
+<figcaption>Gamedev without an editor?<br>It's more likely than you think.</figcaption>
+
+
+
+<p>Among these external workflows is skeletal/rig-based animation. It&rsquo;s incredibly
+difficult to animate without any visual clarity, but skeletal tools also tend to
+provide advanced features like inverse kinematics. While other aspects of game
+development are covered with decent, free, and open-source tools, skeletal
+animation unfortunately remains barren. What we currently have is a bit&hellip;
+paradoxical.</p>
+<h2 id="the-budget-paradox">The Budget Paradox</h2>
+<p>The type of person or group that use simple game libraries are often hobbyists.
+They make games purely for the love of the game (literally), or just prefer a
+simpler/limited scope. They&rsquo;d rather not invest too much (if anything)
+financially, save for a bit of marketing and/or
+<a href="https://store.steampowered.com/sub/163632/" target="_blank">publishing fees.</a>
+</p>
+<p>The skeletal animation ecosystem isn&rsquo;t particularly friendly to this kind of
+person. The issues for the animation software individually are covered in
+another
+<a href="https://skelform.org/blog/posts/reanimating/#illusion-of-choice" target="_blank">blogpost,</a>
+ but
+the gist is that many good options (especially for their worthy features) are
+paid, and the only free option is built with Flash and is at risk of being lost
+to time.</p>
+<p>Even if you&rsquo;re fine with using
+<a href="https://dragonbones.github.io/en/animation.html" target="_blank">DragonBones</a>
+, you&rsquo;ll have to
+scour the existing runtimes to get any clue on how it&rsquo;s supposed to work, or
+spend a decent amount of time deciphering its data structure and how it&rsquo;s meant
+to be implemented. Despite being designed for games in particular, there often
+isn&rsquo;t any full documentation on the runtime side of things for these animators.</p>
+<h2 id="diy-is-always-an-option">DIY is Always an Option</h2>
+<p>In some cases, making a simple editor yourself (usually within the game itself)
+can be worth it. If you don&rsquo;t need anything advanced like inverse kinematics
+with more than 2 limbs or mesh deformation, it may only take a week or 2 before
+it&rsquo;s up and running.</p>
+<p>If you&rsquo;ve ever attempted this before though, you may have felt that
+<a href="https://www.derekyu.com/makegames/archetypes.html#burrower" target="_blank">itch</a>
+ that it&rsquo;s
+never &rsquo;enough&rsquo;. There&rsquo;s also the risk that it simply doesn&rsquo;t pan out; you either
+spend more time than you were willing to allocate, or realized that it takes
+more than basic properties to get what you need.</p>
+<p>Having</p>
+<h2 id="a-helping-hand">A Helping Hand</h2>
+<p>Of course, I&rsquo;m talking about <a href="https://skelform.org" target="_blank">SkelForm</a>
+ - the animator
+that I&rsquo;ve sidelined my game for, but that time is well-spent if it means others
+don&rsquo;t need to do the same.</p>
+<p>SkelForm solves everything I&rsquo;ve been complaining about up to this point:</p>
+<ul>
+<li><a href="https://github.com/Retropaint/SkelForm" target="_blank">Free (and open)!</a>
+</li>
+<li>Advanced features on par with DragonBones - namely inverse kinematics and mesh
+deformation</li>
+<li><a href="https://skelform.org/dev-docs" target="_blank">Developer documentation,</a>
+ covering every part
+of the runtime implementation and specification</li>
+</ul>
+<p>Those were just what <em>I</em> wanted from an animator like this - as of writing, it&rsquo;s
+still not complete and I hope to hear from those in the field about what they
+would like to see as well (from both animators and developers).</p>
+<p>The first 3 runtimes that SkelForm released with (for v0.1) were Pygame,
+Ebitengine, and <a href="https://macroquad.rs" target="_blank">Macroquad.</a>
+ Since they don&rsquo;t provide any
+rig-specific help (eg; hierarichal transforms), they allowed me to document
+runtime development in a worst-case scenario. Had I started with the likes of
+<a href="https://godotengine.org" target="_blank">Godot,</a>
+ I&rsquo;d be missing out on a lot of things that
+need attention, of which those engines would naturally handle otherwise.</p>
+<h2 id="why-do-any-of-this">Why Do Any of This?</h2>
+<p>You might be wondering why I don&rsquo;t just go ahead and make my game with a few
+concessions on the rigging part to get it done - truth is, once I had set my
+sights on making SkelForm it no longer became about only <em>my</em> game and what only
+<em>I</em> wanted.</p>
+<p>Many of these simple engines are capable of more complex visuals and animations
+than their library nature may lead you to believe, especially regarding rigs. As
+long as they support basic image manipulating and/or meshes, you can do just
+about anything that you could in, say, Unity. The only thing holding them back
+is exactly what SkelForm provides - an editor and specification that handle all
+of the hard parts (the math stuff, implementation via code, etc).</p>
+<p>I believe that rigs should be seriously considered when coming up with a game&rsquo;s
+style, particularly for those who are less art-inclined and/or aren&rsquo;t fans aa
+the frame-by-frame drawing process (including me). In the same way that
+frame-by-frame is &rsquo;easier&rsquo; to do because tools like Krita and your engine of
+choice handle the hard parts, making rigs should be easy because tools like
+SkelForm (and still the engine) do so as well.</p>
+<p>It feels weird that there hasn&rsquo;t really been any modern alternative to
+DragonBones, but I like to think that it&rsquo;s because there&rsquo;s 2 types of people in
+this case:</p>
+<ul>
+<li>Those who <em>want</em> to make something like it, but can&rsquo;t</li>
+<li>Tho who <em>can</em>, but don&rsquo;t have the energy to maintain it</li>
+</ul>
+<p>I managed to be in the sweet spot, being someone that wanted this so badly that
+I was willing to put in the sacrifices (including sleep schedule, sometimes) to
+go all the way into it. My game was part of that sacrifice, but I didn&rsquo;t get
+very far so there wasn&rsquo;t much to lose.</p>
+<h2 id="acting-small-thinking-big">Acting Small, Thinking Big</h2>
+<p>Although I&rsquo;ve mostly gone over my goals for helping out smaller engines, the
+bigger boys are not off the table.</p>
+<p>There&rsquo;s been progress for
+<a href="https://github.com/Retropaint/SkelForm-unity" target="_blank">Unity (by me)</a>
+ and
+<a href="https://github.com/MudkipWorld/SkelFormGD" target="_blank">Godot (by MudkipWorld).</a>
+ The Unity
+runtime in particular is pretty different from others due to how Unity handles
+many things that are otherwise part of the implementation, making it simpler to
+develop for.</p>
+<p>These engines will get their due time, and some features are planned, or already
+here, to support their capabilities in particular (eg; tinting, collisions).</p>
+<p>Regardless of which engine you make your next game, SkelForm will be there to
+support it. Until then, get out there and
+<a href="https://skelform.org/editor" target="_blank">make your best rig!</a>
+</p>
+<ul class="pa0">
+  
+</ul><ul class="pa0">
+  
+</ul>
+
+      
+    </div></article>
+</main><footer class="footer" role="contentinfo">
+    <div class="footer-container">
+        <a
+            class="f4 fw4 hover-white white-70 dn dib-ns pv2 ph3 no-underline"
+            href="http://localhost:1313/blog/"
+        >
+             SkelForm Blog 2026 
+        </a>
+        <div>
+            Made by
+            <a href="https://retropaint.net" target="_blank">Retropaint</a>
+        </div>
+    </div>
+</footer>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

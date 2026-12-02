@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en-us">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    
+    <title>Giving Styles a New Style | SkelForm Blog</title>
+    <meta name="viewport" content="width=device-width,minimum-scale=1">
+    <meta name="description" content="Giving Styles their long-overdue makeover">
+    <meta name="generator" content="Hugo 0.164.0">
+    
+    
+    
+      <meta name="robots" content="index, follow">
+    
+    
+
+    <link rel="stylesheet" href="/blog/ananke/css/main.d3387ede539075d7c953640e9f996e3e20968dcb8ab50ab9703f31c111e6d637.css" integrity="sha256-0zh&#43;3lOQddfJU2QOn5luPiCWjcuKtQq5cD8xwRHm1jc=" crossorigin="anonymous">
+    <script>
+  (function () {
+    "use strict";
+
+    
+    
+    function revealButtons() {
+      var buttons = document.querySelectorAll(".code-block .code-copy[hidden]");
+      for (var i = 0; i < buttons.length; i++) {
+        buttons[i].hidden = false;
+      }
+    }
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", revealButtons);
+    } else {
+      revealButtons();
+    }
+
+    function flash(button) {
+      var label = button.querySelector(".code-copy-label");
+      var previous = label ? label.textContent : null;
+      button.classList.add("is-copied");
+      if (label) label.textContent = "Copied";
+      window.setTimeout(function () {
+        button.classList.remove("is-copied");
+        if (label && previous !== null) label.textContent = previous;
+      }, 2000);
+    }
+
+    function legacyCopy(text) {
+      var area = document.createElement("textarea");
+      area.value = text;
+      area.setAttribute("readonly", "");
+      area.style.position = "absolute";
+      area.style.left = "-9999px";
+      document.body.appendChild(area);
+      area.select();
+      var ok = false;
+      try {
+        ok = document.execCommand("copy");
+      } catch (e) {
+        ok = false;
+      }
+      document.body.removeChild(area);
+      return ok;
+    }
+
+    function copyFrom(button) {
+      var container = button.closest(".code-block");
+      if (!container) return;
+      var pre = container.querySelector("pre");
+      if (!pre) return;
+      var source = pre.querySelector("code") || pre;
+      var text = source.innerText;
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(
+          function () { flash(button); },
+          function () { if (legacyCopy(text)) flash(button); }
+        );
+      } else if (legacyCopy(text)) {
+        flash(button);
+      }
+    }
+
+    document.addEventListener("click", function (event) {
+      var button = event.target.closest(".code-copy");
+      if (button) copyFrom(button);
+    });
+  })();
+</script>
+
+    
+      <link rel="shortcut icon" href="/blog/favicon.ico" type="image/x-icon" />
+
+    
+
+    
+
+    
+      <link rel="canonical" href="https://skelform.org/blog/posts/giving-styles-a-new-style/">
+    
+
+    
+    
+    <meta property="og:url" content="https://skelform.org/blog/posts/giving-styles-a-new-style/">
+	<meta property="og:site_name" content="SkelForm Blog">
+	<meta property="og:title" content="Giving Styles a New Style">
+	<meta property="og:description" content="Giving Styles their long-overdue makeover">
+	<meta property="og:locale" content="en_us">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="posts">
+		<meta property="article:published_time" content="2026-12-01T18:27:20+07:00">
+		<meta property="article:modified_time" content="2026-12-01T18:27:20+07:00">
+
+	<meta itemprop="name" content="Giving Styles a New Style">
+	<meta itemprop="description" content="Giving Styles their long-overdue makeover">
+	<meta itemprop="datePublished" content="2026-12-01T18:27:20+07:00">
+	<meta itemprop="dateModified" content="2026-12-01T18:27:20+07:00">
+	<meta itemprop="wordCount" content="849">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="Giving Styles a New Style">
+	<meta name="twitter:description" content="Giving Styles their long-overdue makeover">
+
+      
+      
+    
+	
+  </head><body class="ma0 avenir bg-near-white production is-page is-page page-giving-styles-a-new-style">
+   
+  
+
+
+  <header>
+    <div class="bg-black">
+      <nav role="navigation">
+    <div class="header">
+        <a
+            href="/blog/"
+            class="f3 fw2 hover-white white-90 dib no-underline header-left"
+        >
+            <img src="/blog/img/logo.png" alt="SkelForm Blog" width="75px" />
+            SkelForm Blog
+        </a>
+        <a href="https://skelform.org" target="_blank">skelform.org</a>
+    </div>
+</nav>
+
+    </div>
+  </header>
+
+
+<main class="pb7" role="main">
+  
+
+  <article class="page-giving-styles-a-new-style flex-l mw7 center ph3 flex-wrap justify-between">
+    <header class="mt4 w-100"><aside class="instapaper_ignoref b helvetica tracked ttu">
+    <a class="link dim" href="https://skelform.org/blog/posts/">Posts</a>
+  </aside><div id="sharing" class="mt3 ananke-socials"></div>
+<h1 class="f1 athelas mt3 mb1">Giving Styles a New Style</h1>
+      
+      
+      
+      <time class="f6 mv4 dib tracked" datetime="2026-12-01T18:27:20+07:00">December 1, 2026</time>
+      
+
+      
+      
+    </header>
+    <div class="nested-copy-line-height lh-copy serif f4 nested-links mid-gray pr4-l w-100-l"><nav id="TableOfContents">
+  <ul>
+    <li><a href="#where-it-all-began">Where it All Began</a></li>
+    <li><a href="#the-original-system">The Original System</a></li>
+    <li><a href="#rework--thought-process">Rework &amp; Thought Process</a></li>
+    <li><a href="#final-thoughts">Final Thoughts</a></li>
+  </ul>
+</nav><p>The <em>Styles</em> system, although not internally different, has been given a
+workflow rework in v0.9 of SkelForm! It&rsquo;s finally come to fruition after coming
+up with the idea initially since v0.7.</p>
+<p>The original system was a blunder of UI/UX, and made <em>Styles</em> as a feature more
+difficult to grasp than it should have been. This rework hopefully fixes all of
+that, and then some.</p>
+<h2 id="where-it-all-began">Where it All Began</h2>
+<p>Before <em>Styles</em> were created in v0.2, SkelForm used to provide a simple modal
+for which of the already-imported textures you would like to pick:</p>
+<p><div class="centered">
+    <img src="/blog/v01textures.png" alt="v0.1 texture modal" width="300px">
+</div>
+
+
+<figcaption>This is what v0.1 would show when selecting already-imported texture(s).</figcaption>
+</p>
+<p>By this point, SkelForm didn&rsquo;t have any skin-like system and I had to come up
+with something that was easy as possible to understand <em>and</em> implement in a
+runtime. After a bit of hard thinking (including the few times I&rsquo;ve drawn on a
+notebook), I came up with <em>Styles</em> as we know it.</p>
+<p>However, the concept came with a left-over design from v0.1: this should all be
+in a single modal. Just like it was here, <em>Styles</em> would all be picked and
+managed in a single place. SkelForm was still very early in its development by
+this time, and I didn&rsquo;t have as good of a grasp in &lsquo;good workflows&rsquo; as I do now.</p>
+<h2 id="the-original-system">The Original System</h2>
+<p><div class="centered">
+    <img src="/blog/styles_modal.png" alt="styles modal" width="400px">
+</div>
+
+
+<figcaption>The 4-frame modal of doom</figcaption>
+</p>
+<p>This modal is what I initially had in mind, with the left-over inspiration from
+v0.1. This new modal had 4 individual frames:</p>
+<ul>
+<li>
+<p><strong><em>Styles</em></strong> - Create and drag all styles from here, as well as toggling them
+(essentially useless since it was hard to see the armature behind the opaque
+modal)</p>
+</li>
+<li>
+<p><strong>Textures</strong> - Manage the selected style&rsquo;s textures. This one was fine.</p>
+</li>
+<li>
+<p><strong>Bone list</strong> - Despite being inside a modal, I wanted to give <em>some</em> way to
+the bone hierarchy and their assigned textures (which were 4th frame). This
+has always been a hassle to maintain, and was really just a bad bandaid to a
+flawed idea.</p>
+</li>
+<li>
+<p><strong>Assigned textures</strong> - A bandaid to a bandaid. I couldn&rsquo;t come up with a good
+way to show the textures that are bones were using, so they were given their
+modal.</p>
+</li>
+</ul>
+<p>The 3rd and 4th frames were awkward fixes to the already-flawed idea that
+everything be in a modal. There&rsquo;s also a feeling of commitment to opening said
+modal, regardless of how small your intended change is:</p>
+<p><em>You just wanted to rename a style, but maybe you should also check the textures
+since you wouldn&rsquo;t want to open the modal again for that.</em></p>
+<h2 id="rework--thought-process">Rework &amp; Thought Process</h2>
+<p>After v0.7, I started working on my own little game using SkelForm. This was a
+good opportunity to see what the experience was like as an actual user, and the
+double-click/golfing issue mentioned above was one of the first issues I&rsquo;ve
+noticed. Since this was going to be a big rework though, I reserved v0.8 for a
+critical runtime fix and other boring stuff that was discovered from that game&rsquo;s
+development.</p>
+<p><div class="centered">
+    <img src="/blog/new_styles.png" alt="styles panel" width="150px">
+</div>
+
+
+<figcaption>The left panel now splits between bones and Styles. The bar in the middle can be dragged to adjust their heights.</figcaption>
+</p>
+<p>This panel has 2 major benefits for UX:</p>
+<ul>
+<li>
+<p><strong>Always visible</strong> - You don&rsquo;t need to interact with anything to view basic
+information, such as the style names and their visibility.</p>
+</li>
+<li>
+<p><strong>Efficient, and customizable, use of space</strong> - The left panel only showed
+bones, which often doesn&rsquo;t need the panel&rsquo;s full height to work with. If you
+do, then its height could be adjusted via the bar that sits between the bones
+and <em>Styles</em> list.</p>
+</li>
+</ul>
+<p>The right-side panel has always been used to view/edit information of a selected
+object, be it a bone or animation keyframe. This has also been extended to show
+the selected style&rsquo;s textures:</p>
+<p><div class="centered">
+    <img src="/blog/textures_panel.png" alt="textures panel" width="150px">
+</div>
+
+</p>
+<p>This has the UX benefit of staying familiar with the rest of the editor&rsquo;s
+workflow. There&rsquo;s no longer a modal of its own to learn the layout of, which I
+don&rsquo;t doubt has been daunting for many people.</p>
+<p>Another additional benefit, and was suggested by a fellow member at the Discord,
+is dragging textures onto the left-side panel or canvas to automatically create
+a new, textured bone:</p>
+<p><div class="centered">
+    <img src="/blog/dragging.gif" alt="draggnig textures onto the canvas" width="300px">
+</div>
+
+
+<figcaption>This wouldn&#39;t have been possible with the modal!</figcaption>
+</p>
+<p>As you can see, this integration naturally solves what the 3rd and 4th frames of
+the modal were attempting to fix: textures can be dragged directly onto the bone
+panel.</p>
+<h2 id="final-thoughts">Final Thoughts</h2>
+<p>UI/UX has often been fun to tackle, and this rework made me feel big-brained at
+the time I came up with it. It&rsquo;s because of things like the original modal that
+SkelForm is still in early access, and I&rsquo;m always prepared to give the same
+treatment for the rest of the editor as I improve my intuition for good UI.</p>
+<p>I&rsquo;m mainly writing this because I think it&rsquo;s interesting to look into the
+thought process that went into a redesign like this - it wasn&rsquo;t random, and
+there were many assumptions and experiences with the older system that had to be
+accumulated in order for the rework to feel worth committing to. I certainly
+don&rsquo;t regret it!</p>
+<ul class="pa0">
+  
+</ul><ul class="pa0">
+  
+</ul>
+
+      
+    </div></article>
+</main><footer class="footer" role="contentinfo">
+    <div class="footer-container">
+        <a
+            class="f4 fw4 hover-white white-70 dn dib-ns pv2 ph3 no-underline"
+            href="https://skelform.org/blog/"
+        >
+             SkelForm Blog 2026 
+        </a>
+        <div>
+            Made by
+            <a href="https://retropaint.net" target="_blank">Retropaint</a>
+        </div>
+    </div>
+</footer>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
