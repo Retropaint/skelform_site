@@ -869,8 +869,14 @@
 		}
 
 		.blogpost {
+			margin-bottom: 1rem;
+
 			.title {
 				font-size: 18px;
+
+				p {
+					margin-bottom: 0.25rem;
+				}
 			}
 
 			.desc,
