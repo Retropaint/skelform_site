@@ -255,7 +255,7 @@
 		<img href="#top" src={img_logo} class="logo" alt="github icon" />
 		<h1>SkelForm</h1>
 		<div style="padding-bottom: 0.5rem"></div>
-		<h2 class="subtitle">A free and open-source 2D skeletal animator</h2>
+		<h2 class="subtitle">A free and open-source 2D skeletal animator for games</h2>
 	</div>
 
 	<div class="centered">
@@ -353,7 +353,7 @@
 	<div class="sellingpoint-container">
 		<SellingPoint
 			header="Skeletal Animations"
-			content="Bring static images to life by combining them to form a rig, and animate them individually!"
+			content="Bring static images to life by combining them into a rig, then animate it with tweening!"
 			img={img_rig_point}
 			img_style="width: 80%"
 		/>
@@ -366,27 +366,27 @@
 		/>
 		<SellingPoint
 			header="Inverse Kinematics"
-			content="Set up limbs and bend them convincingly by moving a single point!"
+			content="Set up limbs and bend them naturally by just moving a single point!"
 			img={img_ik_support}
 			img_style="width: 95%"
 			is_even
 		/>
 		<SellingPoint
 			header="Mesh Deformation"
-			content="Warp and deform textures with any amount of vertices!"
+			content="Bend, warp, and deform textures for more flexible animations!"
 			img={img_meshdef_support}
 			img_style="width: 95%"
 		/>
 		<SellingPoint
 			header="PSD Import Support"
-			content="Set up rigs directly from your favourite art program!"
+			content="Import your artwork and start building rigs immediately!"
 			img={img_psd_support}
 			img_style="width: 95%"
 			is_even
 		/>
 		<SellingPoint
 			header="Sheet & Video Exports"
-			content="Export animations as spritesheets, sequences, or videos!"
+			content="Export spritesheets, sequences, or videos, ready to use in your games!"
 			img={img_exports}
 			img_style="width: 95%"
 			is_even
@@ -672,7 +672,8 @@
 	.sellingpoint-container {
 		margin: auto;
 		max-width: 75rem;
-		display: flex;
+		display: grid;
+		grid-template-columns: auto auto auto;
 		flex-wrap: wrap;
 		justify-content: center;
 		align-items: center;
