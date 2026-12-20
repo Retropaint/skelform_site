@@ -1,0 +1,44 @@
+[
+	{
+		"title": "User Docs",
+		"link": "https://skelform.org/user-docs"
+	},
+	{
+		"title": "Dev Docs",
+		"link": "https://skelform.org/dev-docs"
+	},
+	{
+		"title": "Github",
+		"link": "https://github.com/Retropaint/SkelForm"
+	},
+	{
+		"title": "Forums",
+		"link": "https://forums.skelform.org",
+		"socials": true
+	},
+	{
+		"title": "Discord",
+		"link": "https://discord.com/invite/V9gm4p4cAB",
+		"socials": true
+	},
+	{
+		"title": "X/Twitter",
+		"link": "https://x.com/SkelForm2D",
+		"socials": true
+	},
+	{
+		"title": "Bluesky",
+		"link": "https://bsky.app/profile/skelform.bsky.social",
+		"socials": true
+	},
+	{
+		"title": "Reddit",
+		"link": "https://www.reddit.com/r/SkelForm/",
+		"socials": true
+	},
+	{
+		"title": "Youtube",
+		"link": "https://www.youtube.com/@SkelForm",
+		"socials": true
+	}
+]
