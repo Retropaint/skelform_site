@@ -55,6 +55,10 @@
 
 	let show_header = false;
 	let show_socials = false;
+	let show_login = false;
+	let user = {
+		name: ''
+	};
 	let mobile_dropdown = false;
 	let innerWidth = 0;
 	let innerHeight = 0;
@@ -149,6 +153,33 @@
 		skfCanvases[1].animTime = 0;
 	}
 
+	async function login() {
+		let response = await fetch('https://skelform.org/backend/login');
+		if (response.ok) {
+			let result = await response.json();
+			user = result;
+		}
+	}
+
+	async function getFile() {
+		let response = await fetch('https://skelform.org/backend/getfile/');
+		if (response.ok) {
+			let result = await response.json();
+			// file should be automatically downloaded
+		}
+	}
+
+	async function uploadFile() {
+		let response = await fetch('https://skelform.org/backend/uploadfile/', {
+			method: 'POST',
+			body: {}
+		});
+		if (response.ok) {
+			let result = await response.json();
+			// file should be automatically downloaded
+		}
+	}
+
 	let baseUrl = '.';
 </script>
 
@@ -241,6 +272,30 @@
 					{/if}
 				</div>
 				<Kofi header></Kofi>
+				<div class="socials-container">
+					<p
+						class="socials-button"
+						onclick={() => {
+							show_login = !show_login;
+						}}
+					>
+						User
+					</p>
+					{#if show_login}
+						{#if user.name != ''}
+							<div class="socials-dropdown">
+								<p>Upload File:</p>
+								<input type="file" />
+								<p>Download File</p>
+							</div>
+						{:else}
+							<div class="socials-dropdown">
+								<input placeholder="Enter Name..." />
+								<input placeholder="Enter Password..." />
+							</div>
+						{/if}
+					{/if}
+				</div>
 			{/if}
 		</div>
 	</header>
