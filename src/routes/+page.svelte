@@ -268,7 +268,7 @@
 						</a>
 					{/if}
 				{/each}
-				<div class="socials-container">
+				<div class="socials-container" style="margin-right: 10px">
 					<p
 						class="socials-button"
 						onclick={() => {
