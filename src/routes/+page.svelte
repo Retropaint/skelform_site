@@ -57,7 +57,9 @@
 	let show_socials = false;
 	let show_login = false;
 	let user = {
-		name: ''
+		id: -1,
+		email: '',
+		password: ''
 	};
 	let mobile_dropdown = false;
 	let innerWidth = 0;
@@ -154,10 +156,34 @@
 	}
 
 	async function login() {
-		let response = await fetch('https://skelform.org/backend/login');
+		let response = await fetch('https://backend.skelform.org/public/api/login', {
+			method: 'POST',
+			headers: {
+				'Content-Type': 'application/json'
+			},
+			body: JSON.stringify({
+				email: document.getElementById('emailinput').value,
+				password: document.getElementById('passwordinput').value
+			})
+		});
 		if (response.ok) {
-			let result = await response.json();
-			user = result;
+			user = await response.json();
+		}
+	}
+
+	async function register() {
+		let response = await fetch('https://backend.skelform.org/public/api/register', {
+			method: 'POST',
+			headers: {
+				'Content-Type': 'application/json'
+			},
+			body: JSON.stringify({
+				email: document.getElementById('emailinput').value,
+				password: document.getElementById('passwordinput').value
+			})
+		});
+		if (response.ok) {
+			user = await response.json();
 		}
 	}
 
@@ -170,9 +196,8 @@
 	}
 
 	async function uploadFile() {
-		let response = await fetch('https://skelform.org/backend/uploadfile/', {
-			method: 'POST',
-			body: {}
+		let response = await fetch('https://skelform.org/backend/uploadfile/' + user.id + '/' + 0, {
+			method: 'POST'
 		});
 		if (response.ok) {
 			let result = await response.json();
@@ -271,31 +296,27 @@
 						</div>
 					{/if}
 				</div>
-				<Kofi header></Kofi>
 				<div class="socials-container">
-					<p
-						class="socials-button"
-						onclick={() => {
-							show_login = !show_login;
-						}}
-					>
-						User
-					</p>
+					<p class="socials-button" onclick={() => (show_login = !show_login)}>User</p>
 					{#if show_login}
-						{#if user.name != ''}
+						{#if user.email != ''}
 							<div class="socials-dropdown">
-								<p>Upload File:</p>
 								<input type="file" />
+								<p>Upload File</p>
+								<br />
 								<p>Download File</p>
 							</div>
 						{:else}
 							<div class="socials-dropdown">
-								<input placeholder="Enter Name..." />
-								<input placeholder="Enter Password..." />
+								<input placeholder="Enter Email..." id="emailinput" />
+								<input placeholder="Enter Password..." type="password" id="passwordinput" />
+								<button onclick={() => register()}>Register</button>
+								<button onclick={() => login()}>Login</button>
 							</div>
 						{/if}
 					{/if}
 				</div>
+				<Kofi header></Kofi>
 			{/if}
 		</div>
 	</header>
@@ -790,8 +811,12 @@
 			background: #55458e;
 			display: flex;
 			flex-direction: column;
-
 			filter: drop-shadow(8px 8px 10px);
+
+			p {
+				color: white;
+			}
+
 			.socials-option {
 				color: white;
 				margin: 0.5rem;
