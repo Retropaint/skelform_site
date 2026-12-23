@@ -167,7 +167,8 @@
 			})
 		});
 		if (response.ok) {
-			user = await response.json();
+			let result = await response.json();
+			user = result.user;
 		}
 	}
 
@@ -183,12 +184,15 @@
 			})
 		});
 		if (response.ok) {
-			user = await response.json();
+			let result = await response.json();
+			user = result.user;
 		}
 	}
 
 	async function getFile() {
-		let response = await fetch('https://skelform.org/backend/getfile/');
+		let response = await fetch(
+			'https://backend.skelform.org/public/api/getfile/' + user.id + '/' + 0
+		);
 		if (response.ok) {
 			let result = await response.json();
 			// file should be automatically downloaded
@@ -196,9 +200,13 @@
 	}
 
 	async function uploadFile() {
-		let response = await fetch('https://skelform.org/backend/uploadfile/' + user.id + '/' + 0, {
-			method: 'POST'
-		});
+		let response = await fetch(
+			'https://backend.skelform.org/public/api/uploadfile/' + user.id + '/' + 0,
+			{
+				method: 'POST',
+				body: document.getElementById('uploadfile').files[0]
+			}
+		);
 		if (response.ok) {
 			let result = await response.json();
 			// file should be automatically downloaded
@@ -301,10 +309,10 @@
 					{#if show_login}
 						{#if user.email != ''}
 							<div class="socials-dropdown">
-								<input type="file" />
-								<p>Upload File</p>
+								<input id="uploadfile" type="file" />
+								<p onclick={() => uploadFile()}>Upload File</p>
 								<br />
-								<p>Download File</p>
+								<p id="getFile" onclick={() => getFile()}>Download File</p>
 							</div>
 						{:else}
 							<div class="socials-dropdown">
